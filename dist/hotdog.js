@@ -23,6 +23,7 @@ function startHotdog() {
     varying vec2 screen;
     uniform float angle;
     uniform float separation;
+    const float bunDrop = 0.30;
 
     float capsule(vec3 p, float halfLength, float radius) {
       p.x -= clamp(p.x, -halfLength, halfLength);
@@ -30,7 +31,7 @@ function startHotdog() {
     }
 
     float bun(vec3 p, float side) {
-      p -= vec3(0.0, -0.09 - 0.24 * separation, side * (0.22 + 0.36 * separation));
+      p -= vec3(0.0, -0.09 - bunDrop * separation, side * 0.22);
       return capsule(p / vec3(1.0, 1.25, 0.88), 0.85, 0.29) * 0.88;
     }
 
@@ -92,7 +93,7 @@ function startHotdog() {
       vec3 normal = normalAt(p);
       vec3 light = rotateY(normalize(vec3(-0.45, 0.83, 0.35)));
       vec3 color = mix(vec3(0.73, 0.33, 0.075), vec3(1.0, 0.74, 0.37),
-                       smoothstep(-0.25, 0.25, p.y + 0.24 * separation));
+                       smoothstep(-0.25, 0.25, p.y + bunDrop * separation));
       if (hit.y == 1.0) color = vec3(0.75, 0.23, 0.15);
       if (hit.y == 2.0) color = vec3(0.94, 0.075, 0.045);
       if (hit.y == 3.0) color = vec3(1.0, 0.77, 0.06);
