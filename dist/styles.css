@@ -1,11 +1,16 @@
 :root {
   color-scheme: dark;
-  font-family: Tahoma, Verdana, sans-serif;
+  font-family: "PT Mono", "Courier New", monospace;
   background: #080808;
   color: #e7eeee;
 }
 
 * { box-sizing: border-box; }
+
+h1, h2 {
+  font-family: Montserrat, system-ui, sans-serif;
+  font-weight: 700;
+}
 
 body { margin: 0; }
 
@@ -129,7 +134,7 @@ main {
   top: calc(100% + 0.5rem);
   width: max-content;
   padding: 0.15rem 0.2rem;
-  max-width: clamp(4rem, 23cqi, 9rem);
+  max-width: clamp(5rem, 23cqi, 9rem);
   font-size: 0.875rem;
   line-height: 1.25;
   text-align: center;
