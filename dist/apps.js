@@ -72,7 +72,7 @@ siteName.addEventListener('click', () => {
 const spiral = [];
 for (let step = 0; step <= 240; step++) {
   const progress = step / 240;
-  const radius = (260 - 62 * progress) * 0.85;
+  const radius = (260 - 71.3 * progress) * 0.85;
   const angle = -2 * Math.PI / 3 + progress * Math.PI * 5.7;
   const x = 270 + radius * Math.cos(angle);
   const y = 270 + radius * Math.sin(angle);
