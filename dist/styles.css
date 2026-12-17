@@ -36,7 +36,7 @@ body { margin: 0; }
   border: 0;
   background: transparent;
   color: inherit;
-  font: 700 1.375rem/1.2 Montserrat, system-ui, sans-serif;
+  font: 400 1.375rem/1.2 Montserrat, system-ui, sans-serif;
   cursor: pointer;
 }
 
@@ -67,17 +67,18 @@ main {
 }
 
 .center-mark {
+  --hotdog-invert: 0;
   position: absolute;
   inset: 50% auto auto 50%;
   width: 34%;
   height: auto;
   image-rendering: pixelated;
-  filter: grayscale(1) invert(0);
+  filter: grayscale(1) contrast(2.7) invert(var(--hotdog-invert));
   transform: translate(-50%, -50%);
   transition: filter 420ms ease;
 }
 
-.show-about .center-mark { filter: grayscale(1) invert(1); }
+.show-about .center-mark { --hotdog-invert: 1; }
 
 .hotdog-model {
   width: 39%;
@@ -110,9 +111,7 @@ main {
   display: block;
   width: 100%;
   fill: currentColor;
-  font-family: Montserrat, system-ui, sans-serif;
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 14pt;
   letter-spacing: 0.045em;
 }
 
