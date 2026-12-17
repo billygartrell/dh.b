@@ -2,7 +2,7 @@
 // into a link, and set logo to an image path to replace the pixel artwork.
 const placeholder = { name: 'Coming soon', artwork: 'placeholder' };
 const apps = [
-  { name: 'lyic.exe', artwork: 'calendar', preview: true },
+  { name: 'lyic.exe', artwork: 'calendar', url: 'https://events.nothingtoexist.com/' },
   ...Array(6).fill(placeholder),
   { name: 'arthistory.exe', artwork: 'bar-chart', url: 'https://arthistory.brandonscott.me/' },
 ];
@@ -18,8 +18,6 @@ let wordmarkExpanded = false;
 let typingTimer;
 const aboutToggle = document.querySelector('.about-toggle');
 const studioAbout = document.querySelector('.studio-about');
-const dialog = document.querySelector('.app-dialog');
-const dialogTitle = dialog.querySelector('h2');
 
 function updateWordmark() {
   const expanded = wordmarkHovered || siteName.matches(':focus-visible')
@@ -105,14 +103,7 @@ for (const app of apps) {
     shortcut.href = app.url;
   } else {
     shortcut.type = 'button';
-    shortcut.disabled = !app.preview;
-    if (app.preview) {
-      shortcut.setAttribute('aria-haspopup', 'dialog');
-      shortcut.addEventListener('click', () => {
-        dialogTitle.textContent = app.name;
-        dialog.showModal();
-      });
-    }
+    shortcut.disabled = true;
   }
 
   if (app.logo) {

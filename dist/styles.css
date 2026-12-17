@@ -224,21 +224,3 @@ main {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
-.app-dialog {
-  width: min(20rem, calc(100% - 2rem));
-  border: 2px solid #829492;
-  background: #202727;
-  color: inherit;
-  padding: 1.25rem;
-}
-
-.app-dialog::backdrop { background: #000a; }
-
-.app-dialog h2 { margin: 0; font-size: 1.125rem; }
-
-.app-dialog button {
-  font: inherit;
-  padding: 0.35rem 0.85rem;
-  cursor: pointer;
-}
