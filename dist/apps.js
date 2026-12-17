@@ -73,8 +73,8 @@ const spiral = [];
 for (let step = 0; step <= 240; step++) {
   const progress = step / 240;
   // The spiral straddles the shortcut wheel's 221-unit radius.
-  const radius = 203 + 46 * progress;
-  const angle = -Math.PI / 2 + progress * Math.PI * 4;
+  const radius = 198 + 62 * progress;
+  const angle = -Math.PI / 2 + progress * Math.PI * 5.7;
   const x = 270 + radius * Math.cos(angle);
   const y = 270 + radius * Math.sin(angle);
   spiral.push(`${step === 0 ? 'M' : 'L'}${x.toFixed(2)} ${y.toFixed(2)}`);
