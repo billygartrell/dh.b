@@ -61,13 +61,13 @@ main {
 }
 
 .apps li:nth-child(1) { --x: 50%; --y: 9%; }
-.apps li:nth-child(2) { --x: 79%; --y: 21%; --rotation: 45deg; }
+.apps li:nth-child(2) { --x: 79%; --y: 21%; }
 .apps li:nth-child(3) { --x: 91%; --y: 50%; }
-.apps li:nth-child(4) { --x: 79%; --y: 79%; --rotation: 45deg; }
+.apps li:nth-child(4) { --x: 79%; --y: 79%; }
 .apps li:nth-child(5) { --x: 50%; --y: 91%; }
-.apps li:nth-child(6) { --x: 21%; --y: 79%; --rotation: 45deg; }
+.apps li:nth-child(6) { --x: 21%; --y: 79%; }
 .apps li:nth-child(7) { --x: 9%; --y: 50%; }
-.apps li:nth-child(8) { --x: 21%; --y: 21%; --rotation: 45deg; }
+.apps li:nth-child(8) { --x: 21%; --y: 21%; }
 
 .shortcut {
   position: relative;
@@ -90,39 +90,25 @@ main {
   place-items: center;
 }
 
-.icon::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid;
-  border-color: #829492 #222d2e #222d2e #829492;
-  background: #465757;
-  box-shadow: 1px 1px 0 #121b1c;
-  transform: rotate(var(--rotation, 0deg));
-}
-
 .icon img,
 .pixel-art {
   position: relative;
-  width: 66%;
-  height: 66%;
+  width: 84%;
+  height: 84%;
   object-fit: contain;
 }
 
 .pixel-art { image-rendering: pixelated; }
 
-.shortcut:hover .icon::before,
-.shortcut:focus-visible .icon::before {
-  border-color: #c5dfda;
-  background: #506967;
+.shortcut:hover .icon,
+.shortcut:focus-visible .icon {
+  filter: drop-shadow(0 0 0.35rem #fff7);
 }
 
 .shortcut:hover .label,
 .shortcut:focus-visible .label { text-decoration: underline; }
 
-.shortcut:active .icon::before {
-  border-color: #222d2e #829492 #829492 #222d2e;
-}
+.shortcut:active .icon { transform: translateY(1px); }
 
 .shortcut:focus-visible {
   outline: 2px solid #c5dfda;
@@ -131,7 +117,7 @@ main {
 
 .label {
   position: absolute;
-  top: calc(100% + 0.5rem);
+  top: 100%;
   width: max-content;
   padding: 0.15rem 0.2rem;
   max-width: clamp(5rem, 23cqi, 9rem);
@@ -140,8 +126,6 @@ main {
   text-align: center;
   overflow-wrap: anywhere;
 }
-
-.apps li:nth-child(even) .label { top: calc(100% + 0.5rem + 0.207 * clamp(2.75rem, 14cqi, 5.75rem)); }
 
 .visually-hidden {
   position: absolute;

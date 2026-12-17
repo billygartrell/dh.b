@@ -1,38 +1,14 @@
 // Slots start at the top and run clockwise. Add a URL to turn a placeholder
 // into a link, and set logo to an image path to replace the pixel artwork.
 const apps = [
-  { name: 'Notes', url: '', logo: '', color: '#ffe08a', pixels: [
-    '..######..', '..#++++#..', '..#+##+#..', '..#++++#..', '..#+##+#..',
-    '..#++++#..', '..#+##+#..', '..#++++#..', '..######..',
-  ] },
-  { name: 'Files', url: '', logo: '', color: '#ffbc62', pixels: [
-    '.####.....', '.#++#####.', '.#++++++#.', '##########', '#++++++++#',
-    '#++++++++#', '#++++++++#', '.########.',
-  ] },
-  { name: 'Mail', url: '', logo: '', color: '#9ad9ff', pixels: [
-    '..........', '##########', '##++++++##', '#+#++++#+#', '#++#++#++#',
-    '#+++##+++#', '#++++++++#', '##########',
-  ] },
-  { name: 'Calendar', url: '', logo: '', color: '#ff9f9d', pixels: [
-    '..#....#..', '.########.', '.#+#++#+#.', '.########.', '.#++++++#.',
-    '.#+#++#+#.', '.#++++++#.', '.#+#++#+#.', '.########.',
-  ] },
-  { name: 'Music', url: '', logo: '', color: '#d2acff', pixels: [
-    '....#####.', '....#####.', '....#...#.', '....#...#.', '....#...#.',
-    '..###.###.', '.#######..', '..##..##..',
-  ] },
-  { name: 'Photos', url: '', logo: '', color: '#b1eca4', pixels: [
-    '..........', '##########', '#++++#+++#', '#++++++++#', '#+##+++++#',
-    '###++###+#', '##++######', '##########',
-  ] },
-  { name: 'Terminal', url: '', logo: '', color: '#97ead6', pixels: [
-    '..........', '##########', '#........#', '#.#......#', '#..#.....#',
-    '#.#......#', '#....###.#', '#........#', '##########',
-  ] },
-  { name: 'Settings', url: '', logo: '', color: '#d2def1', pixels: [
-    '....##....', '.#..##..#.', '.########.', '..##++##..', '###++++###',
-    '###++++###', '..##++##..', '.########.', '.#..##..#.', '....##....',
-  ] },
+  { name: 'Notes', artwork: 'notes' },
+  { name: 'Files', artwork: 'files' },
+  { name: 'Mail', artwork: 'mail' },
+  { name: 'lyic.exe', artwork: 'calendar' },
+  { name: 'Music', artwork: 'music' },
+  { name: 'Photos', artwork: 'photos' },
+  { name: 'Terminal', artwork: 'terminal' },
+  { name: 'Settings', artwork: 'settings' },
 ];
 
 const list = document.querySelector('.apps');
@@ -78,20 +54,100 @@ for (const app of apps) {
 function drawPixelArt(app) {
   const art = document.createElement('canvas');
   art.className = 'pixel-art';
-  art.width = art.height = 12;
+  art.width = art.height = 32;
   art.setAttribute('aria-hidden', 'true');
 
   const context = art.getContext('2d');
   if (!context) return art;
 
-  const top = Math.floor((art.height - app.pixels.length) / 2);
-  app.pixels.forEach((row, y) => {
-    [...row].forEach((pixel, x) => {
-      if (pixel === '.') return;
-      context.fillStyle = pixel === '#' ? app.color : '#2c373a';
-      context.fillRect(x + 1, y + top, 1, 1);
-    });
-  });
+  const white = '#f8f8f8';
+  const light = '#c8c8c8';
+  const gray = '#858585';
+  const black = '#242424';
+
+  function rect(color, x, y, width, height) {
+    context.fillStyle = color;
+    context.fillRect(x, y, width, height);
+  }
+
+  function shape(color, points) {
+    context.fillStyle = color;
+    context.beginPath();
+    context.moveTo(...points[0]);
+    for (const point of points.slice(1)) context.lineTo(...point);
+    context.closePath();
+    context.fill();
+  }
+
+  switch (app.artwork) {
+    case 'notes':
+      rect(gray, 6, 4, 21, 26);
+      shape(white, [[5, 2], [20, 2], [26, 8], [26, 28], [5, 28]]);
+      shape(gray, [[20, 2], [26, 8], [20, 8]]);
+      for (const y of [11, 15, 19, 23]) rect(gray, 9, y, y === 23 ? 8 : 13, 2);
+      rect(black, 5, 2, 2, 26);
+      break;
+    case 'files':
+      shape(gray, [[2, 7], [13, 7], [16, 10], [29, 10], [29, 27], [2, 27]]);
+      shape(white, [[2, 6], [13, 6], [16, 9], [28, 9], [28, 13], [2, 13]]);
+      shape(light, [[5, 12], [31, 12], [27, 28], [1, 28]]);
+      shape(white, [[5, 12], [31, 12], [30, 15], [5, 15]]);
+      rect(gray, 3, 26, 24, 2);
+      break;
+    case 'mail':
+      rect(gray, 2, 7, 29, 20);
+      rect(white, 1, 6, 29, 19);
+      shape(light, [[1, 25], [15, 13], [30, 25]]);
+      shape(gray, [[1, 7], [30, 7], [15, 20]]);
+      shape(white, [[1, 6], [30, 6], [15, 17]]);
+      break;
+    case 'calendar':
+      rect(gray, 3, 7, 27, 23);
+      rect(white, 2, 5, 27, 23);
+      rect(black, 2, 5, 27, 8);
+      for (const x of [7, 22]) rect(light, x, 2, 3, 7);
+      for (const y of [16, 21]) {
+        for (const x of [6, 13, 20]) rect(gray, x, y, 4, 3);
+      }
+      rect(black, 20, 21, 4, 3);
+      break;
+    case 'music':
+      shape(gray, [[11, 7], [28, 3], [28, 23], [26, 26], [20, 27], [17, 25],
+        [17, 22], [20, 19], [25, 19], [25, 10], [14, 13], [14, 26],
+        [11, 29], [5, 30], [2, 28], [2, 25], [5, 22], [11, 22]]);
+      shape(white, [[10, 6], [27, 2], [27, 22], [25, 24], [20, 25], [17, 23],
+        [18, 20], [21, 18], [24, 18], [24, 9], [13, 12], [13, 25],
+        [10, 27], [5, 28], [2, 26], [3, 23], [6, 21], [10, 21]]);
+      break;
+    case 'photos':
+      rect(gray, 5, 7, 25, 23);
+      rect(white, 2, 4, 26, 24);
+      rect(black, 4, 6, 22, 18);
+      rect(light, 18, 9, 4, 4);
+      shape(gray, [[4, 24], [12, 13], [20, 24]]);
+      shape(light, [[12, 24], [20, 16], [26, 22], [26, 24]]);
+      break;
+    case 'terminal':
+      rect(gray, 2, 6, 29, 22);
+      rect(white, 1, 5, 29, 22);
+      rect(black, 3, 11, 25, 14);
+      for (const x of [4, 8, 12]) rect(gray, x, 7, 2, 2);
+      shape(white, [[7, 13], [13, 17], [7, 21], [7, 18], [10, 17], [7, 16]]);
+      rect(light, 15, 20, 7, 2);
+      break;
+    case 'settings':
+      shape(gray, [[13, 2], [20, 2], [21, 6], [26, 5], [29, 10], [26, 13],
+        [30, 15], [30, 21], [26, 22], [27, 27], [22, 30], [19, 27], [17, 31],
+        [11, 31], [10, 27], [5, 28], [2, 23], [5, 20], [1, 18], [1, 12],
+        [5, 11], [4, 6], [9, 3], [12, 6]]);
+      shape(white, [[13, 1], [19, 1], [20, 6], [24, 4], [28, 9], [25, 13],
+        [30, 14], [30, 20], [25, 21], [27, 25], [22, 29], [18, 26], [17, 30],
+        [11, 30], [10, 25], [6, 27], [2, 22], [5, 18], [1, 17], [1, 11],
+        [6, 10], [4, 6], [9, 2], [13, 5]]);
+      shape(gray, [[11, 8], [20, 8], [24, 12], [24, 20], [20, 24], [11, 24], [7, 20], [7, 12]]);
+      shape(black, [[12, 10], [19, 10], [22, 13], [22, 19], [19, 22], [12, 22], [9, 19], [9, 13]]);
+      break;
+  }
 
   return art;
 }
