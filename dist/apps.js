@@ -1,14 +1,14 @@
 // Slots start at the top and run clockwise. Add a URL to turn a placeholder
 // into a link, and set logo to an image path to replace the pixel artwork.
 const apps = [
-  { name: 'Notes', artwork: 'notes' },
+  { name: 'lyic.exe', artwork: 'calendar', preview: true },
   { name: 'Files', artwork: 'files' },
   { name: 'Mail', artwork: 'mail' },
-  { name: 'lyic.exe', artwork: 'calendar' },
+  { name: 'Notes', artwork: 'notes' },
   { name: 'Music', artwork: 'music' },
-  { name: 'arthistory.exe', artwork: 'bar-chart', url: 'https://arthistory.brandonscott.me/' },
-  { name: 'Terminal', artwork: 'terminal' },
   { name: 'Settings', artwork: 'settings' },
+  { name: 'Terminal', artwork: 'terminal' },
+  { name: 'arthistory.exe', artwork: 'bar-chart', url: 'https://arthistory.brandonscott.me/' },
 ];
 
 const list = document.querySelector('.apps');
@@ -103,11 +103,14 @@ for (const app of apps) {
     shortcut.href = app.url;
   } else {
     shortcut.type = 'button';
-    shortcut.setAttribute('aria-haspopup', 'dialog');
-    shortcut.addEventListener('click', () => {
-      dialogTitle.textContent = app.name;
-      dialog.showModal();
-    });
+    shortcut.disabled = !app.preview;
+    if (app.preview) {
+      shortcut.setAttribute('aria-haspopup', 'dialog');
+      shortcut.addEventListener('click', () => {
+        dialogTitle.textContent = app.name;
+        dialog.showModal();
+      });
+    }
   }
 
   if (app.logo) {
