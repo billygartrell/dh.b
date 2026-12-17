@@ -22,6 +22,7 @@ function startHotdog() {
     precision mediump float;
     varying vec2 screen;
     uniform float angle;
+    uniform float separation;
 
     float capsule(vec3 p, float halfLength, float radius) {
       p.x -= clamp(p.x, -halfLength, halfLength);
@@ -29,11 +30,12 @@ function startHotdog() {
     }
 
     float bun(vec3 p, float side) {
-      p -= vec3(0.0, -0.09, side * 0.22);
+      p -= vec3(0.0, -0.09 - 0.24 * separation, side * (0.22 + 0.36 * separation));
       return capsule(p / vec3(1.0, 1.25, 0.88), 0.85, 0.29) * 0.88;
     }
 
     float sauce(vec3 p, float side) {
+      p -= separation * vec3(0.0, 0.52 + side * 0.035, side * 0.07);
       float x = clamp(p.x, -0.94, 0.94);
       float z = side * 0.09 + 0.048 * sin(16.0 * x + side * 0.55);
       return length(vec3(p.x - x, p.y - 0.355, (p.z - z) * 0.79)) - 0.044;
@@ -41,7 +43,7 @@ function startHotdog() {
 
     vec2 scene(vec3 p) {
       vec2 hit = vec2(min(bun(p, -1.0), bun(p, 1.0)), 0.0);
-      float sausage = capsule(p - vec3(0.0, 0.09, 0.0), 0.98, 0.255);
+      float sausage = capsule(p - vec3(0.0, 0.09 + 0.20 * separation, 0.0), 0.98, 0.255);
       if (sausage < hit.x) hit = vec2(sausage, 1.0);
       float ketchup = sauce(p, -1.0);
       if (ketchup < hit.x) hit = vec2(ketchup, 2.0);
@@ -90,7 +92,7 @@ function startHotdog() {
       vec3 normal = normalAt(p);
       vec3 light = rotateY(normalize(vec3(-0.45, 0.83, 0.35)));
       vec3 color = mix(vec3(0.73, 0.33, 0.075), vec3(1.0, 0.74, 0.37),
-                       smoothstep(-0.25, 0.25, p.y));
+                       smoothstep(-0.25, 0.25, p.y + 0.24 * separation));
       if (hit.y == 1.0) color = vec3(0.75, 0.23, 0.15);
       if (hit.y == 2.0) color = vec3(0.94, 0.075, 0.045);
       if (hit.y == 3.0) color = vec3(1.0, 0.77, 0.06);
@@ -124,15 +126,27 @@ function startHotdog() {
   gl.enableVertexAttribArray(position);
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
   const angleUniform = gl.getUniformLocation(program, 'angle');
+  const separationUniform = gl.getUniformLocation(program, 'separation');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
   let frame;
   let previousTime;
   let angle = 0.48;
+  let targetSeparation = Number(root.classList.contains('show-about'));
+  let separation = targetSeparation;
 
   const observer = new ResizeObserver(drawStill);
+  const aboutObserver = new MutationObserver(() => {
+    targetSeparation = Number(root.classList.contains('show-about'));
+    if (reducedMotion.matches) {
+      separation = targetSeparation;
+      drawStill();
+    }
+  });
 
   function draw() {
     gl.uniform1f(angleUniform, angle);
+    gl.uniform1f(separationUniform, separation * separation * (3 - 2 * separation));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
@@ -149,7 +163,10 @@ function startHotdog() {
 
   function animate(time) {
     if (previousTime !== undefined) {
-      angle = (angle + Math.min(time - previousTime, 80) * 2 * Math.PI / 24000) % (2 * Math.PI);
+      const elapsed = Math.min(time - previousTime, 80);
+      angle = (angle + elapsed * 2 * Math.PI / 24000) % (2 * Math.PI);
+      const difference = targetSeparation - separation;
+      separation += Math.sign(difference) * Math.min(Math.abs(difference), elapsed / 620);
     }
     previousTime = time;
     draw();
@@ -159,12 +176,18 @@ function startHotdog() {
   function syncMotion() {
     cancelAnimationFrame(frame);
     previousTime = undefined;
-    if (!reducedMotion.matches && !document.hidden) frame = requestAnimationFrame(animate);
+    if (reducedMotion.matches) {
+      separation = targetSeparation;
+      drawStill();
+    } else if (!document.hidden) {
+      frame = requestAnimationFrame(animate);
+    }
   }
 
   canvas.addEventListener('webglcontextlost', () => {
     cancelAnimationFrame(frame);
     observer.disconnect();
+    aboutObserver.disconnect();
     reducedMotion.removeEventListener('change', syncMotion);
     document.removeEventListener('visibilitychange', syncMotion);
     canvas.hidden = true;
@@ -173,6 +196,7 @@ function startHotdog() {
   canvas.hidden = false;
   drawStill();
   observer.observe(canvas);
+  aboutObserver.observe(root, { attributes: true, attributeFilter: ['class'] });
   reducedMotion.addEventListener('change', syncMotion);
   document.addEventListener('visibilitychange', syncMotion);
   syncMotion();
