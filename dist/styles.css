@@ -143,7 +143,7 @@ main {
 .apps li:nth-child(5) { --x: 50%; --y: 91%; }
 .apps li:nth-child(6) { --x: 21%; --y: 79%; }
 .apps li:nth-child(7) { --x: 9%; --y: 50%; }
-.apps li:nth-child(8) { --x: 29.5%; --y: 14.5%; }
+.apps li:nth-child(8) { --x: 21%; --y: 21%; }
 
 .shortcut {
   position: relative;
@@ -193,17 +193,6 @@ main {
 
 .shortcut:disabled :is(.pixel-art, img) { opacity: 0.4; }
 
-.shortcut:disabled .icon::after {
-  content: "";
-  position: absolute;
-  inset: auto 4% 4% auto;
-  width: clamp(0.75rem, 2.7cqi, 1rem);
-  aspect-ratio: 1;
-  border: 1px solid #999;
-  border-radius: 50%;
-  background: linear-gradient(#999, #999) center / 55% 1px no-repeat #080808;
-}
-
 .shortcut:focus-visible {
   outline: 2px solid #c5dfda;
   outline-offset: 0.35rem;
@@ -222,10 +211,6 @@ main {
 }
 
 .shortcut[href] .label { max-width: clamp(7.75rem, 23cqi, 9rem); }
-
-@container (max-width: 26rem) {
-  .apps li:nth-child(8) .label { margin-top: 0.5rem; }
-}
 
 .visually-hidden {
   position: absolute;

@@ -1,13 +1,9 @@
 // Slots start at the top and run clockwise. Add a URL to turn a placeholder
 // into a link, and set logo to an image path to replace the pixel artwork.
+const placeholder = { name: 'Coming soon', artwork: 'placeholder' };
 const apps = [
   { name: 'lyic.exe', artwork: 'calendar', preview: true },
-  { name: 'Files', artwork: 'files' },
-  { name: 'Mail', artwork: 'mail' },
-  { name: 'Notes', artwork: 'notes' },
-  { name: 'Music', artwork: 'music' },
-  { name: 'Settings', artwork: 'settings' },
-  { name: 'Terminal', artwork: 'terminal' },
+  ...Array(6).fill(placeholder),
   { name: 'arthistory.exe', artwork: 'bar-chart', url: 'https://arthistory.brandonscott.me/' },
 ];
 
@@ -155,26 +151,14 @@ function drawPixelArt(app) {
   }
 
   switch (app.artwork) {
-    case 'notes':
-      rect(gray, 6, 4, 21, 26);
-      shape(white, [[5, 2], [20, 2], [26, 8], [26, 28], [5, 28]]);
-      shape(gray, [[20, 2], [26, 8], [20, 8]]);
-      for (const y of [11, 15, 19, 23]) rect(gray, 9, y, y === 23 ? 8 : 13, 2);
-      rect(black, 5, 2, 2, 26);
-      break;
-    case 'files':
-      shape(gray, [[2, 7], [13, 7], [16, 10], [29, 10], [29, 27], [2, 27]]);
-      shape(white, [[2, 6], [13, 6], [16, 9], [28, 9], [28, 13], [2, 13]]);
-      shape(light, [[5, 12], [31, 12], [27, 28], [1, 28]]);
-      shape(white, [[5, 12], [31, 12], [30, 15], [5, 15]]);
-      rect(gray, 3, 26, 24, 2);
-      break;
-    case 'mail':
-      rect(gray, 2, 7, 29, 20);
-      rect(white, 1, 6, 29, 19);
-      shape(light, [[1, 25], [15, 13], [30, 25]]);
-      shape(gray, [[1, 7], [30, 7], [15, 20]]);
-      shape(white, [[1, 6], [30, 6], [15, 17]]);
+    case 'placeholder':
+      shape(light, [[11, 5], [21, 5], [21, 7], [25, 7], [25, 11], [27, 11],
+        [27, 21], [25, 21], [25, 25], [21, 25], [21, 27], [11, 27],
+        [11, 25], [7, 25], [7, 21], [5, 21], [5, 11], [7, 11], [7, 7], [11, 7]]);
+      shape('#080808', [[12, 8], [20, 8], [20, 10], [22, 10], [22, 12], [24, 12],
+        [24, 20], [22, 20], [22, 22], [20, 22], [20, 24], [12, 24],
+        [12, 22], [10, 22], [10, 20], [8, 20], [8, 12], [10, 12], [10, 10], [12, 10]]);
+      rect(light, 11, 15, 10, 2);
       break;
     case 'calendar':
       rect(gray, 3, 7, 27, 23);
@@ -186,14 +170,6 @@ function drawPixelArt(app) {
       }
       rect(black, 20, 21, 4, 3);
       break;
-    case 'music':
-      shape(gray, [[11, 7], [28, 3], [28, 23], [26, 26], [20, 27], [17, 25],
-        [17, 22], [20, 19], [25, 19], [25, 10], [14, 13], [14, 26],
-        [11, 29], [5, 30], [2, 28], [2, 25], [5, 22], [11, 22]]);
-      shape(white, [[10, 6], [27, 2], [27, 22], [25, 24], [20, 25], [17, 23],
-        [18, 20], [21, 18], [24, 18], [24, 9], [13, 12], [13, 25],
-        [10, 27], [5, 28], [2, 26], [3, 23], [6, 21], [10, 21]]);
-      break;
     case 'bar-chart':
       rect(light, 2, 3, 2, 26);
       rect(white, 2, 27, 28, 2);
@@ -203,26 +179,6 @@ function drawPixelArt(app) {
       rect(white, 7, 18, 5, 1);
       rect(white, 14, 12, 5, 1);
       rect(light, 25, 6, 2, 19);
-      break;
-    case 'terminal':
-      rect(gray, 2, 6, 29, 22);
-      rect(white, 1, 5, 29, 22);
-      rect(black, 3, 11, 25, 14);
-      for (const x of [4, 8, 12]) rect(gray, x, 7, 2, 2);
-      shape(white, [[7, 13], [13, 17], [7, 21], [7, 18], [10, 17], [7, 16]]);
-      rect(light, 15, 20, 7, 2);
-      break;
-    case 'settings':
-      shape(gray, [[13, 2], [20, 2], [21, 6], [26, 5], [29, 10], [26, 13],
-        [30, 15], [30, 21], [26, 22], [27, 27], [22, 30], [19, 27], [17, 31],
-        [11, 31], [10, 27], [5, 28], [2, 23], [5, 20], [1, 18], [1, 12],
-        [5, 11], [4, 6], [9, 3], [12, 6]]);
-      shape(white, [[13, 1], [19, 1], [20, 6], [24, 4], [28, 9], [25, 13],
-        [30, 14], [30, 20], [25, 21], [27, 25], [22, 29], [18, 26], [17, 30],
-        [11, 30], [10, 25], [6, 27], [2, 22], [5, 18], [1, 17], [1, 11],
-        [6, 10], [4, 6], [9, 2], [13, 5]]);
-      shape(gray, [[11, 8], [20, 8], [24, 12], [24, 20], [20, 24], [11, 24], [7, 20], [7, 12]]);
-      shape(black, [[12, 10], [19, 10], [22, 13], [22, 19], [19, 22], [12, 22], [9, 19], [9, 13]]);
       break;
   }
 
