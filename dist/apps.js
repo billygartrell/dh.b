@@ -6,7 +6,7 @@ const apps = [
   { name: 'Mail', artwork: 'mail' },
   { name: 'lyic.exe', artwork: 'calendar' },
   { name: 'Music', artwork: 'music' },
-  { name: 'Photos', artwork: 'photos' },
+  { name: 'arthistory.exe', artwork: 'bar-chart', url: 'https://arthistory.brandonscott.me/' },
   { name: 'Terminal', artwork: 'terminal' },
   { name: 'Settings', artwork: 'settings' },
 ];
@@ -125,13 +125,15 @@ function drawPixelArt(app) {
         [18, 20], [21, 18], [24, 18], [24, 9], [13, 12], [13, 25],
         [10, 27], [5, 28], [2, 26], [3, 23], [6, 21], [10, 21]]);
       break;
-    case 'photos':
-      rect(gray, 5, 7, 25, 23);
-      rect(white, 2, 4, 26, 24);
-      rect(black, 4, 6, 22, 18);
-      rect(light, 18, 9, 4, 4);
-      shape(gray, [[4, 24], [12, 13], [20, 24]]);
-      shape(light, [[12, 24], [20, 16], [26, 22], [26, 24]]);
+    case 'bar-chart':
+      rect(light, 2, 3, 2, 26);
+      rect(white, 2, 27, 28, 2);
+      rect(gray, 7, 18, 5, 7);
+      rect(light, 14, 12, 5, 13);
+      rect(white, 21, 5, 6, 20);
+      rect(white, 7, 18, 5, 1);
+      rect(white, 14, 12, 5, 1);
+      rect(light, 25, 6, 2, 19);
       break;
     case 'terminal':
       rect(gray, 2, 6, 29, 22);

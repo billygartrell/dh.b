@@ -178,6 +178,8 @@ main {
   overflow-wrap: anywhere;
 }
 
+.shortcut[href] .label { max-width: clamp(7.75rem, 23cqi, 9rem); }
+
 .visually-hidden {
   position: absolute;
   width: 1px;
