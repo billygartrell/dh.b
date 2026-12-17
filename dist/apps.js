@@ -29,20 +29,26 @@ function updateWordmark() {
   wordmarkExpanded = expanded;
   clearTimeout(typingTimer);
 
-  if (!expanded || wordmarkMotion.matches) {
+  if (wordmarkMotion.matches) {
     siteNameText.textContent = expanded ? fullSiteName : shortSiteName;
     return;
   }
 
-  let letterCount = 1;
-  function typeLetter() {
+  let letterCount = siteNameText.textContent === shortSiteName
+    ? 0
+    : siteNameText.textContent.length;
+  function animateLetter() {
+    letterCount += expanded ? 1 : -1;
+    if (letterCount <= 0) {
+      siteNameText.textContent = shortSiteName;
+      return;
+    }
     siteNameText.textContent = fullSiteName.slice(0, letterCount);
-    if (letterCount < fullSiteName.length) {
-      letterCount += 1;
-      typingTimer = setTimeout(typeLetter, 75);
+    if (!expanded || letterCount < fullSiteName.length) {
+      typingTimer = setTimeout(animateLetter, 75);
     }
   }
-  typeLetter();
+  animateLetter();
 }
 
 siteName.addEventListener('pointerenter', (event) => {
@@ -57,6 +63,7 @@ siteName.addEventListener('pointerleave', () => {
 siteName.addEventListener('focus', updateWordmark);
 siteName.addEventListener('blur', updateWordmark);
 siteName.addEventListener('click', () => {
+  if (wordmarkHovered) return;
   const expanded = siteName.getAttribute('aria-pressed') === 'true';
   siteName.setAttribute('aria-pressed', String(!expanded));
   updateWordmark();
