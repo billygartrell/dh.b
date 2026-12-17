@@ -147,7 +147,8 @@ function startHotdog() {
 
   function draw() {
     gl.uniform1f(angleUniform, angle);
-    gl.uniform1f(separationUniform, separation * separation * (3 - 2 * separation));
+    const easedSeparation = separation * separation * (3 - 2 * separation);
+    gl.uniform1f(separationUniform, easedSeparation * 1.15);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
