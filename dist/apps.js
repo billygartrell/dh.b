@@ -13,12 +13,36 @@ const apps = [
 
 const list = document.querySelector('.apps');
 const siteName = document.querySelector('.site-name');
+const aboutToggle = document.querySelector('.about-toggle');
+const studioAbout = document.querySelector('.studio-about');
+const launcher = document.querySelector('.launcher');
 const dialog = document.querySelector('.app-dialog');
 const dialogTitle = dialog.querySelector('h2');
 
 siteName.addEventListener('click', () => {
   const expanded = siteName.getAttribute('aria-pressed') === 'true';
   siteName.setAttribute('aria-pressed', String(!expanded));
+});
+
+const spiral = [];
+for (let step = 0; step <= 240; step++) {
+  const progress = step / 240;
+  const radius = 115 + 137 * progress;
+  const angle = -Math.PI / 2 + progress * Math.PI * 3.88;
+  const x = 270 + radius * Math.cos(angle);
+  const y = 270 + radius * Math.sin(angle);
+  spiral.push(`${step === 0 ? 'M' : 'L'}${x.toFixed(2)} ${y.toFixed(2)}`);
+}
+
+studioAbout.querySelector('path').setAttribute('d', spiral.join(' '));
+studioAbout.querySelector('textPath').textContent = studioAbout.querySelector('p').textContent;
+
+aboutToggle.addEventListener('click', () => {
+  const opening = aboutToggle.getAttribute('aria-expanded') === 'false';
+  aboutToggle.setAttribute('aria-expanded', String(opening));
+  launcher.classList.toggle('show-about', opening);
+  list.inert = opening;
+  studioAbout.inert = !opening;
 });
 
 for (const app of apps) {

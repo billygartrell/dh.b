@@ -17,6 +17,7 @@
     <button class="site-name" type="button" aria-label="digitalhotdog.biz" aria-pressed="false">
       <span class="site-name-text" aria-hidden="true">d<span class="site-name-extra"><span>igital</span></span>h<span class="site-name-extra"><span>otdog</span></span>.b<span class="site-name-extra"><span>iz</span></span></span>
     </button>
+    <button class="about-toggle" type="button" aria-expanded="false" aria-controls="studio-about">about</button>
   </header>
   <main>
     <h1 class="visually-hidden">Software</h1>
@@ -25,6 +26,13 @@
       <img class="center-mark hotdog-still" src="hotdog.png" width="512" height="341"
            alt="3D-rendered hot dog in a bun with mustard and ketchup">
       <ul class="apps" aria-label="Software"></ul>
+      <div class="studio-about" id="studio-about" inert>
+        <p class="visually-hidden">digitalhotdog.biz is a boutique code studio. it is run by one to three humans with one to infinite robots. they are a collective who sometimes make things you or themselves.</p>
+        <svg class="about-spiral" viewBox="0 0 540 540" aria-hidden="true">
+          <defs><path id="about-spiral-path"></path></defs>
+          <text><textPath href="#about-spiral-path"></textPath></text>
+        </svg>
+      </div>
     </div>
     <dialog class="app-dialog" aria-labelledby="app-title">
       <h2 id="app-title"></h2>
