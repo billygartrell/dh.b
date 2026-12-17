@@ -13,15 +13,58 @@ const apps = [
 
 const list = document.querySelector('.apps');
 const siteName = document.querySelector('.site-name');
+const siteNameText = siteName.querySelector('.site-name-text');
+const shortSiteName = siteNameText.textContent;
+const fullSiteName = siteName.getAttribute('aria-label');
+const wordmarkMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let wordmarkHovered = false;
+let wordmarkExpanded = false;
+let typingTimer;
 const aboutToggle = document.querySelector('.about-toggle');
 const studioAbout = document.querySelector('.studio-about');
 const launcher = document.querySelector('.launcher');
 const dialog = document.querySelector('.app-dialog');
 const dialogTitle = dialog.querySelector('h2');
 
+function updateWordmark() {
+  const expanded = wordmarkHovered || siteName.matches(':focus-visible')
+    || siteName.getAttribute('aria-pressed') === 'true';
+  if (expanded === wordmarkExpanded) return;
+
+  wordmarkExpanded = expanded;
+  clearTimeout(typingTimer);
+
+  if (!expanded || wordmarkMotion.matches) {
+    siteNameText.textContent = expanded ? fullSiteName : shortSiteName;
+    return;
+  }
+
+  let letterCount = 1;
+  function typeLetter() {
+    siteNameText.textContent = fullSiteName.slice(0, letterCount);
+    if (letterCount < fullSiteName.length) {
+      letterCount += 1;
+      typingTimer = setTimeout(typeLetter, 75);
+    }
+  }
+  typeLetter();
+}
+
+siteName.addEventListener('pointerenter', (event) => {
+  if (event.pointerType === 'touch') return;
+  wordmarkHovered = true;
+  updateWordmark();
+});
+siteName.addEventListener('pointerleave', () => {
+  wordmarkHovered = false;
+  updateWordmark();
+});
+siteName.addEventListener('focus', updateWordmark);
+siteName.addEventListener('blur', updateWordmark);
 siteName.addEventListener('click', () => {
   const expanded = siteName.getAttribute('aria-pressed') === 'true';
   siteName.setAttribute('aria-pressed', String(!expanded));
+  updateWordmark();
 });
 
 const spiral = [];
