@@ -68,17 +68,25 @@ main {
 
 .center-mark {
   --hotdog-invert: 0;
+  --hotdog-outline: #ededed;
   position: absolute;
   inset: 50% auto auto 50%;
   width: 34%;
   height: auto;
   image-rendering: pixelated;
-  filter: grayscale(1) contrast(2.7) invert(var(--hotdog-invert));
+  filter: grayscale(1) contrast(1.25) invert(var(--hotdog-invert))
+    drop-shadow(1px 0 0 var(--hotdog-outline))
+    drop-shadow(-1px 0 0 var(--hotdog-outline))
+    drop-shadow(0 1px 0 var(--hotdog-outline))
+    drop-shadow(0 -1px 0 var(--hotdog-outline));
   transform: translate(-50%, -50%);
   transition: filter 420ms ease;
 }
 
-.show-about .center-mark { --hotdog-invert: 1; }
+.show-about .center-mark {
+  --hotdog-invert: 1;
+  --hotdog-outline: #242424;
+}
 
 .hotdog-model {
   width: 39%;
