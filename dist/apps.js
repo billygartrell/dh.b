@@ -22,7 +22,6 @@ let wordmarkExpanded = false;
 let typingTimer;
 const aboutToggle = document.querySelector('.about-toggle');
 const studioAbout = document.querySelector('.studio-about');
-const launcher = document.querySelector('.launcher');
 const dialog = document.querySelector('.app-dialog');
 const dialogTitle = dialog.querySelector('h2');
 
@@ -83,7 +82,7 @@ studioAbout.querySelector('textPath').textContent = studioAbout.querySelector('p
 aboutToggle.addEventListener('click', () => {
   const opening = aboutToggle.getAttribute('aria-expanded') === 'false';
   aboutToggle.setAttribute('aria-expanded', String(opening));
-  launcher.classList.toggle('show-about', opening);
+  document.documentElement.classList.toggle('show-about', opening);
   list.inert = opening;
   studioAbout.inert = !opening;
 });

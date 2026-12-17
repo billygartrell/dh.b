@@ -3,6 +3,13 @@
   font-family: "PT Mono", "Courier New", monospace;
   background: #080808;
   color: #e7eeee;
+  transition: background-color 420ms ease, color 420ms ease;
+}
+
+:root.show-about {
+  color-scheme: light;
+  background-color: #fff;
+  color: #181818;
 }
 
 * { box-sizing: border-box; }
@@ -64,9 +71,12 @@ main {
   inset: 50% auto auto 50%;
   width: 34%;
   height: auto;
-  filter: grayscale(1);
+  filter: grayscale(1) invert(0);
   transform: translate(-50%, -50%);
+  transition: filter 420ms ease;
 }
+
+.show-about .center-mark { filter: grayscale(1) invert(1); }
 
 .hotdog-model {
   width: 39%;
@@ -113,6 +123,8 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root,
+  .center-mark,
   .launcher .apps,
   .launcher .studio-about { transition: none; }
 }
