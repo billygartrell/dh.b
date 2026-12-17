@@ -137,8 +137,9 @@ function startHotdog() {
   }
 
   function drawStill() {
-    const pixels = Math.min(384, Math.ceil(canvas.clientWidth * devicePixelRatio));
-    if (!pixels) return;
+    const width = canvas.clientWidth;
+    if (!width) return;
+    const pixels = Math.min(80, Math.max(24, Math.round(width / 3.5)));
     if (canvas.width !== pixels || canvas.height !== pixels) {
       canvas.width = canvas.height = pixels;
       gl.viewport(0, 0, pixels, pixels);
