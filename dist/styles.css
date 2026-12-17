@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   font-family: Tahoma, Verdana, sans-serif;
-  background: #1b2526;
+  background: #080808;
   color: #e7eeee;
 }
 
@@ -13,8 +13,7 @@ main {
   display: grid;
   min-block-size: 100svh;
   place-items: center;
-  padding: 1rem;
-  background: radial-gradient(circle at center, #22202d, #1b2526 65%);
+  padding: 1rem 1rem 2.5rem;
 }
 
 .launcher {
@@ -71,6 +70,11 @@ main {
   place-items: center;
   color: inherit;
   text-decoration: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
 }
 
 .icon {
@@ -92,28 +96,39 @@ main {
   transform: rotate(var(--rotation, 0deg));
 }
 
-.icon img {
+.icon img,
+.pixel-art {
   position: relative;
   width: 66%;
   height: 66%;
   object-fit: contain;
 }
 
-a.shortcut:hover .icon::before,
-a.shortcut:focus-visible .icon::before {
+.pixel-art { image-rendering: pixelated; }
+
+.shortcut:hover .icon::before,
+.shortcut:focus-visible .icon::before {
   border-color: #c5dfda;
   background: #506967;
 }
 
-a.shortcut:focus-visible {
+.shortcut:hover .label,
+.shortcut:focus-visible .label { text-decoration: underline; }
+
+.shortcut:active .icon::before {
+  border-color: #222d2e #829492 #829492 #222d2e;
+}
+
+.shortcut:focus-visible {
   outline: 2px solid #c5dfda;
   outline-offset: 0.35rem;
 }
 
 .label {
   position: absolute;
-  top: calc(100% + 0.8rem);
+  top: calc(100% + 0.5rem);
   width: max-content;
+  padding: 0.15rem 0.2rem;
   max-width: clamp(4rem, 23cqi, 9rem);
   font-size: 0.875rem;
   line-height: 1.25;
@@ -121,7 +136,7 @@ a.shortcut:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.apps li:nth-child(even) .label { top: calc(100% + 0.8rem + 0.207 * clamp(2.75rem, 14cqi, 5.75rem)); }
+.apps li:nth-child(even) .label { top: calc(100% + 0.5rem + 0.207 * clamp(2.75rem, 14cqi, 5.75rem)); }
 
 .visually-hidden {
   position: absolute;
@@ -130,4 +145,22 @@ a.shortcut:focus-visible {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.app-dialog {
+  width: min(20rem, calc(100% - 2rem));
+  border: 2px solid #829492;
+  background: #202727;
+  color: inherit;
+  padding: 1.25rem;
+}
+
+.app-dialog::backdrop { background: #000a; }
+
+.app-dialog h2 { margin: 0; font-size: 1.125rem; }
+
+.app-dialog button {
+  font: inherit;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
 }
