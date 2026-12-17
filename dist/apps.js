@@ -12,8 +12,14 @@ const apps = [
 ];
 
 const list = document.querySelector('.apps');
+const siteName = document.querySelector('.site-name');
 const dialog = document.querySelector('.app-dialog');
 const dialogTitle = dialog.querySelector('h2');
+
+siteName.addEventListener('click', () => {
+  const expanded = siteName.getAttribute('aria-pressed') === 'true';
+  siteName.setAttribute('aria-pressed', String(!expanded));
+});
 
 for (const app of apps) {
   const slot = document.createElement('li');
