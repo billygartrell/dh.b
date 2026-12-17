@@ -32,6 +32,15 @@ main {
   transform: translate(-50%, -50%);
 }
 
+.hotdog-model {
+  width: 39%;
+  aspect-ratio: 1;
+}
+
+.hotdog-model:not([hidden]) + .hotdog-still {
+  opacity: 0;
+}
+
 .apps {
   position: absolute;
   inset: 0;
